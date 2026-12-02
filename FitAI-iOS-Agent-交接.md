@@ -14,7 +14,7 @@
 
 ### 最新状态
 
-- `develop` 代码 HEAD：`7212983e`（AI 教练阶段 3 代码收口 + 硬化：只读问答、建档、生活事件、提醒/习惯、readiness/自适应复盘、训练中 co-pilot、按动作进阶（含自重）、主动教练定时/开关/分页、动作/器械解释；生产 API 已部署；中国区 ICP 站点 `jiaolianfit.cn` 已上线 HTTPS；iOS App 代码含习惯提醒、active_workout、内嵌教练、多习惯提醒（含每项独立时间展示）、并发保护和主动教练开关；**Bundle ID 已全量替换为 `cn.jiaolianfit.fitai`（Debug `cn.jiaolianfit.fitai.dev`），旧 `com.wjk.fitai` 不再兼容**；**Mac 已 build/test 并安装新 Bundle ID 到 Wu-Tang**；`/health/ready` **200**；Flyway **V45**；后端 **762 passed**、QA **76/76**、Ruff 通过；**真实 LLM coach-control eval 13/13（deepseek-flash）**；**Mac 复测 ee2eab1 + App 内 XCUITest：N46/N47/N48/N49 通过，N44/N45/N34–N41/N29–N37 回归通过；iOS 151/151 + SE 7/7；Release 已安装 Wu-Tang 并启动；N50 偶发模型回显未复现，列为监控项**；**Windows 7212983e：生产 env 已改为单一 `cn.jiaolianfit.fitai`，IAP 改为 `cn.jiaolianfit.fitai.pro.monthly/yearly`；App Store Connect 新 App 记录、新 IAP 商品、App ID capability 仍未完成**；**Mac 已导出 Distribution IPA（7212983e 前，旧 IAP，需按新 IAP 重打）**）；`main`/`testing` 仍为 `10d1ad5`（本轮只推 `develop`）；本文件的最新同步提交见 `git log -1`
+- `develop` 代码 HEAD：`7212983e`（AI 教练阶段 3 代码收口 + 硬化：只读问答、建档、生活事件、提醒/习惯、readiness/自适应复盘、训练中 co-pilot、按动作进阶（含自重）、主动教练定时/开关/分页、动作/器械解释；生产 API 已部署；中国区 ICP 站点 `jiaolianfit.cn` 已上线 HTTPS；iOS App 代码含习惯提醒、active_workout、内嵌教练、多习惯提醒（含每项独立时间展示）、并发保护和主动教练开关；**Bundle ID 已全量替换为 `cn.jiaolianfit.fitai`（Debug `cn.jiaolianfit.fitai.dev`），旧 `com.wjk.fitai` 不再兼容**；**Mac 已 build/test 并安装新 Bundle ID 到 Wu-Tang**；`/health/ready` **200**；Flyway **V45**；后端 **762 passed**、QA **76/76**、Ruff 通过；**真实 LLM coach-control eval 13/13（deepseek-flash）**；**Mac 复测 ee2eab1 + App 内 XCUITest：N46/N47/N48/N49 通过，N44/N45/N34–N41/N29–N37 回归通过；iOS 151/151 + SE 7/7；Release 已安装 Wu-Tang 并启动；N50 偶发模型回显未复现，列为监控项**；**Windows 7212983e：生产 env 已改为单一 `cn.jiaolianfit.fitai`，IAP 改为 `cn.jiaolianfit.fitai.pro.monthly/yearly`；App Store Connect 新 App 记录、新 IAP 商品、App ID capability 仍未完成**；**Mac 已按 7212983e 重打 Distribution IPA（含新 IAP ID `cn.jiaolianfit.fitai.pro.monthly/yearly`，App Store Connect 记录/IAP 商品待建）**）；`main`/`testing` 仍为 `10d1ad5`（本轮只推 `develop`）；本文件的最新同步提交见 `git log -1`
 - **macOS 全 App UX 审计（2026-11-17）**：`docs/app-ux-stress-test-2026-11-17.md`；F1–F6、F8 已复测通过；F7 命名与 F9 Debug 横幅未动。
 - **macOS App + AI 教练压测（2026-11-17 / 11-18 复测）**：`docs/app-ux-coach-stress-test-2026-11-17.md`；C2/C3/C4/C6 通过；C1b/C5/C1c 已修复；注册、可选体型/体脂 6 档、跳过路径通过；生成冷却/计划限制通过。
 - **macOS AI 教练二轮压测（2026-11-19）**：N1 通过；N2/N4/N5 复测通过；N3 文案、N6 proposal 摘要仍为 P2。
@@ -58,21 +58,23 @@
 
 ### 2026-12-02 · macOS（App Store 归档/IPA 准备）
 
-- 已用新 Bundle ID `cn.jiaolianfit.fitai` 生成 Release archive 并导出 App Store IPA：
+- 已按 `7212983e` 用新 Bundle ID `cn.jiaolianfit.fitai` + 新 IAP ID 重新生成 Release archive 并导出 App Store IPA：
   - IPA：`ios/build/appstore/叫练.ipa`（23MB）
-  - Archive：`ios/build/appstore/FitAI.xcarchive`，并复制到 Xcode Organizer 默认 Archives 目录
+  - Archive：`ios/build/appstore/FitAI.xcarchive`，并复制到 Xcode Organizer 默认 Archives 目录（`FitAI 2026-12-02 16.16`）
   - 版本：`0.1.0 (1)`；bundle：`cn.jiaolianfit.fitai`
+  - 二进制包含 `cn.jiaolianfit.fitai.pro.monthly` / `.yearly`，无旧 `com.fitai.app.pro.*`
 - 签名验证：
   - `Apple Distribution: wu jiekang (ZCHURNA4CM)`
   - `get-task-allow=false`
   - Store provisioning profile：`iOS Team Store Provisioning Profile: cn.jiaolianfit.fitai`
   - 包含 `com.apple.developer.healthkit`、`com.apple.developer.applesignin`
+- 验证：iPhone 17 全量 **151/151**（含 UI），iPhone SE 3 UI **7/7**。
 - 未做：
   - App Store Connect 还没有 `cn.jiaolianfit.fitai` 的 App 记录；创建 App 记录是网页操作，需要 Apple ID 登录，命令行无法代建。
   - IPA 尚未上传；上传需要 App Store Connect 记录 + Xcode/Transporter 登录或 App Store Connect API Key。
-  - StoreKit 商品仍是旧 App 的 `com.fitai.app.pro.*`；新 App 需新建商品并更新代码/config。
+  - App Store Connect 新 IAP 商品仍需创建（`cn.jiaolianfit.fitai.pro.monthly/yearly`）；代码/config 已切到新 ID。
 - 可选上传方式：
-  - Xcode → Window → Organizers → Archives → 选 `FitAI 2026-12-02 16.05` → Distribute App → App Store Connect → Upload。
+  - Xcode → Window → Organizers → Archives → 选 `FitAI 2026-12-02 16.16` → Distribute App → App Store Connect → Upload。
   - 或用户提供 App Store Connect API Key（`.p8` + Key ID + Issuer ID）后，Mac 用 `xcrun altool` 上传。
 
 ### 2026-12-02 · macOS（Bundle ID 切换：cn.jiaolianfit.fitai）
