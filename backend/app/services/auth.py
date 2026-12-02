@@ -598,7 +598,7 @@ def login_with_apple(
             identity_token,
             signing_key.key,
             algorithms=["RS256"],
-            audience=settings.apple_client_id,
+            audience=settings.apple_client_ids,
             issuer="https://appleid.apple.com",
         )
     except Exception as exc:  # noqa: BLE001 - provider errors must not leak token details

@@ -98,7 +98,7 @@ def client_assertion(*, now: datetime | None = None) -> str:
         "iat": issued_at,
         "exp": issued_at + CLIENT_ASSERTION_LIFETIME_SECONDS,
         "aud": "appstoreconnect-v1",
-        "bid": settings.app_store_bundle_id,
+        "bid": settings.primary_app_store_bundle_id,
     }
     return jwt.encode(
         claims,

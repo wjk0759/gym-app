@@ -139,6 +139,29 @@ class Settings(BaseSettings):
             return ["*"]
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
 
+    @property
+    def apple_client_ids(self) -> list[str]:
+        """Apple Sign In audiences; comma-separated for bundle-ID migration."""
+        return [
+            item.strip()
+            for item in self.apple_client_id.split(",")
+            if item.strip()
+        ]
+
+    @property
+    def app_store_bundle_ids(self) -> list[str]:
+        """StoreKit bundle IDs; keep the old one during a Bundle ID migration."""
+        return [
+            item.strip()
+            for item in self.app_store_bundle_id.split(",")
+            if item.strip()
+        ]
+
+    @property
+    def primary_app_store_bundle_id(self) -> str:
+        ids = self.app_store_bundle_ids
+        return ids[0] if ids else ""
+
     def validate_runtime(self) -> None:
         """Fail fast instead of booting a production server with dev defaults."""
         if self.app_env not in {"production", "prod"}:

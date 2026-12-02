@@ -1,7 +1,7 @@
 """Tests for life-event rescheduling and habit reminder parsing."""
 
 import asyncio
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 import pytest
 from sqlalchemy import create_engine
@@ -300,16 +300,19 @@ def test_life_event_draft_accepts_a_date_range(db):
     assert first["intent"] == "training.life_event"
     assert first["pending"]["kind"] == "draft"
 
+    first_day = context["plan"]["days"][0]
+    start = date.fromisoformat(first_day["date"])
+    end = start + timedelta(days=1)
     second = asyncio.run(
         runtime.handle_turn(
             db,
             "user-1",
-            "11月24到26号",
+            f"{start.isoformat()}到{end.isoformat()}",
             session_id=first["session"]["id"],
         )
     )
     assert second["pending"]["capability_id"] == "training.reschedule"
-    assert second["pending"]["payload"]["title"] == "腿日"
+    assert second["pending"]["payload"]["title"] == first_day["title"]
 
 
 def test_habit_reminder_parses_kind_and_time(db):

@@ -185,7 +185,7 @@ def verify_signed_transaction(
     require_active: bool = True,
 ) -> VerifiedTransaction:
     payload = _verified_payload(signed_transaction)
-    if payload.get("bundleId") != settings.app_store_bundle_id:
+    if payload.get("bundleId") not in settings.app_store_bundle_ids:
         raise StoreKitError("交易 Bundle ID 不匹配")
     allowed_products = {
         item.strip()
@@ -236,7 +236,7 @@ def verify_notification(signed_payload: str) -> dict:
     data = payload.get("data")
     if not isinstance(data, dict):
         raise StoreKitError("通知缺少 data")
-    if data.get("bundleId") != settings.app_store_bundle_id:
+    if data.get("bundleId") not in settings.app_store_bundle_ids:
         raise StoreKitError("通知 Bundle ID 不匹配")
     return payload
 
