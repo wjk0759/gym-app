@@ -78,7 +78,10 @@ class Settings(BaseSettings):
     apple_client_id: str = "cn.jiaolianfit.fitai"
     # StoreKit 2 服务端校验：Bundle ID 与允许的订阅商品。
     app_store_bundle_id: str = "cn.jiaolianfit.fitai"
-    storekit_product_ids: str = "com.fitai.app.pro.monthly,com.fitai.app.pro.yearly"
+    storekit_product_ids: str = (
+        "cn.jiaolianfit.fitai.pro.monthly,"
+        "cn.jiaolianfit.fitai.pro.yearly"
+    )
     storekit_allowed_environments: str = "Production,Sandbox"
     # App Store Server API 对账。生产/预发通过环境变量注入，不要提交 p8。
     app_store_api_key_id: str = ""
@@ -138,29 +141,6 @@ class Settings(BaseSettings):
         if self.cors_origins.strip() == "*":
             return ["*"]
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
-
-    @property
-    def apple_client_ids(self) -> list[str]:
-        """Apple Sign In audiences; comma-separated for bundle-ID migration."""
-        return [
-            item.strip()
-            for item in self.apple_client_id.split(",")
-            if item.strip()
-        ]
-
-    @property
-    def app_store_bundle_ids(self) -> list[str]:
-        """StoreKit bundle IDs; keep the old one during a Bundle ID migration."""
-        return [
-            item.strip()
-            for item in self.app_store_bundle_id.split(",")
-            if item.strip()
-        ]
-
-    @property
-    def primary_app_store_bundle_id(self) -> str:
-        ids = self.app_store_bundle_ids
-        return ids[0] if ids else ""
 
     def validate_runtime(self) -> None:
         """Fail fast instead of booting a production server with dev defaults."""

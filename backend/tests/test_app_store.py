@@ -13,7 +13,6 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
-from app.config import settings
 from app.db import Base
 from app.models import User, UserEntitlement
 from app.services import app_store
@@ -37,7 +36,7 @@ def _transaction() -> app_store.VerifiedTransaction:
     return app_store.VerifiedTransaction(
         transaction_id="2000000000000001",
         original_transaction_id="2000000000000001",
-        product_id="com.fitai.app.pro.monthly",
+        product_id="cn.jiaolianfit.fitai.pro.monthly",
         purchase_date=now,
         expires_date=now + timedelta(days=30),
         environment="Sandbox",
@@ -176,7 +175,7 @@ def _payload(**overrides) -> dict:
     now = datetime.now(timezone.utc)
     payload = {
         "bundleId": "cn.jiaolianfit.fitai",
-        "productId": "com.fitai.app.pro.monthly",
+        "productId": "cn.jiaolianfit.fitai.pro.monthly",
         "type": "Auto-Renewable Subscription",
         "transactionId": "2000000000000002",
         "originalTransactionId": "2000000000000002",
@@ -195,42 +194,7 @@ def test_valid_signed_transaction_is_verified(monkeypatch):
     transaction = app_store.verify_signed_transaction(jws)
 
     assert transaction.transaction_id == "2000000000000002"
-    assert transaction.product_id == "com.fitai.app.pro.monthly"
-
-
-def test_storekit_accepts_legacy_bundle_id_during_migration(
-    monkeypatch,
-):
-    monkeypatch.setattr(
-        settings,
-        "app_store_bundle_id",
-        "cn.jiaolianfit.fitai,com.wjk.fitai",
-    )
-    jws, root = _signed_jws(_payload(bundleId="com.wjk.fitai"))
-    monkeypatch.setattr(app_store, "_apple_root", lambda: root)
-
-    transaction = app_store.verify_signed_transaction(jws)
-
-    assert transaction.transaction_id == "2000000000000002"
-
-
-def test_apple_and_store_bundle_ids_support_migration_lists(monkeypatch):
-    monkeypatch.setattr(
-        settings,
-        "apple_client_id",
-        "cn.jiaolianfit.fitai, com.wjk.fitai",
-    )
-    monkeypatch.setattr(
-        settings,
-        "app_store_bundle_id",
-        "cn.jiaolianfit.fitai, com.wjk.fitai",
-    )
-
-    assert settings.apple_client_ids == [
-        "cn.jiaolianfit.fitai",
-        "com.wjk.fitai",
-    ]
-    assert settings.primary_app_store_bundle_id == "cn.jiaolianfit.fitai"
+    assert transaction.product_id == "cn.jiaolianfit.fitai.pro.monthly"
 
 
 def test_expired_or_revoked_transaction_is_rejected(monkeypatch):

@@ -63,7 +63,7 @@ def _snapshot(
         transaction=app_store.VerifiedTransaction(
             transaction_id=transaction_id,
             original_transaction_id=transaction_id,
-            product_id="com.fitai.app.pro.monthly",
+            product_id="cn.jiaolianfit.fitai.pro.monthly",
             purchase_date=now - timedelta(days=1),
             expires_date=now + timedelta(days=29),
             environment="Sandbox",

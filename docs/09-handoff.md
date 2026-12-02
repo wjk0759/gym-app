@@ -14,7 +14,7 @@
 | 真实 AI | 代码已接，未配 Key | 填 `LLM_API_KEY` 后走 DeepSeek；未配置时回退本地规则 |
 | AI 教练 | 已接 | 统一的 AI 私人健身教练，训练 / 饮食 / 恢复融合在一个人设；Pro 会员才调用远程 AI |
 | 教学视频 | 后台已完成，App 暂隐藏 | 播放器代码保留；素材授权后打开 `AppConfig.exerciseVideosEnabled` |
-| 会员 | 页面已完成，商品未配置 | StoreKit 2 UI 已接，`com.fitai.app.pro.*` 需在 App Store Connect 创建 |
+| 会员 | 页面已完成，商品未配置 | StoreKit 2 UI 已接，`cn.jiaolianfit.fitai.pro.*` 需在 App Store Connect 创建 |
 | 饮食/外卖 | 基础版 | 热量、三餐、食物记录可用；不做外卖 |
 | 器械识别 | 已接视觉 | DeepSeek Flash 图片输入；失败回退本地匹配 |
 | 体型分析 | 已接视觉 | DeepSeek Flash 训练重点建议；失败回退规则，不做医疗诊断 |

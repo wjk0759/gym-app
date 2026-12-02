@@ -5,8 +5,8 @@ import StoreKit
 @Observable
 final class SubscriptionManager {
     enum ProductID {
-        static let monthly = "com.fitai.app.pro.monthly"
-        static let yearly = "com.fitai.app.pro.yearly"
+        static let monthly = "cn.jiaolianfit.fitai.pro.monthly"
+        static let yearly = "cn.jiaolianfit.fitai.pro.yearly"
         static let all = [monthly, yearly]
     }
 

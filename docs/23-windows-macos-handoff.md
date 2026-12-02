@@ -53,7 +53,7 @@
 
 ### StoreKit 与会员
 
-- [ ] App Store Connect 创建 `com.fitai.app.pro.monthly` / `yearly`
+- [ ] App Store Connect 创建 `cn.jiaolianfit.fitai.pro.monthly` / `yearly`
 - [ ] 添加 StoreKit 本地测试配置
 - [ ] 真机验证购买、恢复、退款、续订
 - [ ] 实现 Apple App Store Server API 收据校验

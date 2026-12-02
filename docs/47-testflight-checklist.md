@@ -29,7 +29,7 @@ PUBLIC_BASE_URL=https://api.example.com
 JWT_SECRET=<强随机值>
 APPLE_CLIENT_ID=cn.jiaolianfit.fitai
 APP_STORE_BUNDLE_ID=cn.jiaolianfit.fitai
-STOREKIT_PRODUCT_IDS=com.fitai.app.pro.monthly,com.fitai.app.pro.yearly
+STOREKIT_PRODUCT_IDS=cn.jiaolianfit.fitai.pro.monthly,cn.jiaolianfit.fitai.pro.yearly
 STOREKIT_ALLOWED_ENVIRONMENTS=Production,Sandbox
 APP_STORE_API_KEY_ID=
 APP_STORE_API_ISSUER_ID=
@@ -58,8 +58,8 @@ SMS_WEBHOOK_TOKEN=
 
 - [ ] App 记录已创建，Bundle ID 为 `cn.jiaolianfit.fitai`
 - [ ] 订阅商品：
-  - `com.fitai.app.pro.monthly`
-  - `com.fitai.app.pro.yearly`
+  - `cn.jiaolianfit.fitai.pro.monthly`
+  - `cn.jiaolianfit.fitai.pro.yearly`
 - [ ] 订阅组、价格、中文/英文本地化、审核截图完成
 - [ ] Paid Apps 协议、税务、收款账号已生效
 - [ ] App Store Server API Key ID / Issuer ID / p8 已配置
