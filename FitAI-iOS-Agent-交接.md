@@ -14,7 +14,7 @@
 
 ### 最新状态
 
-- `develop` 代码 HEAD：`7212983e`（AI 教练阶段 3 代码收口 + 硬化：只读问答、建档、生活事件、提醒/习惯、readiness/自适应复盘、训练中 co-pilot、按动作进阶（含自重）、主动教练定时/开关/分页、动作/器械解释；生产 API 已部署；中国区 ICP 站点 `jiaolianfit.cn` 已上线 HTTPS；iOS App 代码含习惯提醒、active_workout、内嵌教练、多习惯提醒（含每项独立时间展示）、并发保护和主动教练开关；**Bundle ID 已全量替换为 `cn.jiaolianfit.fitai`（Debug `cn.jiaolianfit.fitai.dev`），旧 `com.wjk.fitai` 不再兼容**；**Mac 已 build/test 并安装新 Bundle ID 到 Wu-Tang**；`/health/ready` **200**；Flyway **V45**；后端 **762 passed**、QA **76/76**、Ruff 通过；**真实 LLM coach-control eval 13/13（deepseek-flash）**；**Mac 复测 ee2eab1 + App 内 XCUITest：N46/N47/N48/N49 通过，N44/N45/N34–N41/N29–N37 回归通过；iOS 151/151 + SE 7/7；Release 已安装 Wu-Tang 并启动；N50 偶发模型回显未复现，列为监控项**；**Windows 7212983e：生产 env 已改为单一 `cn.jiaolianfit.fitai`，IAP 改为 `cn.jiaolianfit.fitai.pro.monthly/yearly`；App Store Connect 新 App 记录、新 IAP 商品、App ID capability 仍未完成**；**Mac 已按 7212983e 重打 Distribution IPA（含新 IAP ID `cn.jiaolianfit.fitai.pro.monthly/yearly`，App Store Connect 记录/IAP 商品待建）**）；`main`/`testing` 仍为 `10d1ad5`（本轮只推 `develop`）；本文件的最新同步提交见 `git log -1`
+- `develop` 代码 HEAD：`7212983e`（AI 教练阶段 3 代码收口 + 硬化：只读问答、建档、生活事件、提醒/习惯、readiness/自适应复盘、训练中 co-pilot、按动作进阶（含自重）、主动教练定时/开关/分页、动作/器械解释；生产 API 已部署；中国区 ICP 站点 `jiaolianfit.cn` 已上线 HTTPS；iOS App 代码含习惯提醒、active_workout、内嵌教练、多习惯提醒（含每项独立时间展示）、并发保护和主动教练开关；**Bundle ID 已全量替换为 `cn.jiaolianfit.fitai`（Debug `cn.jiaolianfit.fitai.dev`），旧 `com.wjk.fitai` 不再兼容**；**Mac 已 build/test 并安装新 Bundle ID 到 Wu-Tang**；`/health/ready` **200**；Flyway **V45**；后端 **762 passed**、QA **76/76**、Ruff 通过；**真实 LLM coach-control eval 13/13（deepseek-flash）**；**Mac 复测 ee2eab1 + App 内 XCUITest：N46/N47/N48/N49 通过，N44/N45/N34–N41/N29–N37 回归通过；iOS 151/151 + SE 7/7；Release 已安装 Wu-Tang 并启动；N50 偶发模型回显未复现，列为监控项**；**Windows 7212983e：生产 env 已改为单一 `cn.jiaolianfit.fitai`，IAP 改为 `cn.jiaolianfit.fitai.pro.monthly/yearly`；App Store Connect 新 App 记录已由 Mac 建好，新 IAP 商品仍待建，App ID capability 已确认**；**Mac 已按 7212983e 重打 Distribution IPA（含新 IAP ID `cn.jiaolianfit.fitai.pro.monthly/yearly`）**；**App Store Connect 记录已建（叫练，Apple ID `6841875634`），Build `0.1.0 (1)` 已上传，TestFlight 处理中**）；`main`/`testing` 仍为 `10d1ad5`（本轮只推 `develop`）；本文件的最新同步提交见 `git log -1`
 - **macOS 全 App UX 审计（2026-11-17）**：`docs/app-ux-stress-test-2026-11-17.md`；F1–F6、F8 已复测通过；F7 命名与 F9 Debug 横幅未动。
 - **macOS App + AI 教练压测（2026-11-17 / 11-18 复测）**：`docs/app-ux-coach-stress-test-2026-11-17.md`；C2/C3/C4/C6 通过；C1b/C5/C1c 已修复；注册、可选体型/体脂 6 档、跳过路径通过；生成冷却/计划限制通过。
 - **macOS AI 教练二轮压测（2026-11-19）**：N1 通过；N2/N4/N5 复测通过；N3 文案、N6 proposal 摘要仍为 P2。
@@ -55,6 +55,29 @@
   - APNs、TestFlight、ICP/App备案按新 Bundle ID 走。
 - 旧 App `com.wjk.fitai` 现在不再被后端接受，应卸载/停用。
 - N50 模型回显仍为监控项；Mac 复跑 20 轮/12 轮未复现，建议后续加回复清洗（丢弃“用户问/答：/简短/end”类行）。
+
+### 2026-12-02 · macOS（App Store Connect 建记录 + 上传 Build）
+
+- 已在 App Store Connect 建好新 App 记录：
+  - App 名称：`叫练`
+  - Bundle ID：`cn.jiaolianfit.fitai`
+  - Apple ID：`6841875634`
+  - URL：`https://appstoreconnect.apple.com/apps/6841875634/distribution`
+- 已上传 Build：
+  - 版本 `0.1.0 (1)`
+  - 上传时间 2026-12-02 17:14
+  - TestFlight 状态：正在处理
+  - 上传命令：`xcodebuild -exportArchive ... destination=upload`（Xcode 账号已登录，Distribution 签名成功）
+- App Store 归档结构修正：
+  - App Store 校验要求 Watch App 在 `Payload/FitAI.app/Watch/`，但 XcodeGen 的 `fix_watch_embed.sh` 为 Xcode 26 真机安装把 Watch 放到 `PlugIns/`。
+  - 本轮临时把 `Embed Watch Content` 改回 `Watch/` 后 archive/export/upload，上传成功；随后已重新 `xcodegen generate` 恢复 `PlugIns/`，不影响真机安装。
+  - 最终 IPA：`ios/build/appstore/叫练.ipa`（Watch/ 结构，Distribution 签名，新 IAP ID）
+  - Archive：`FitAI 2026-12-02 17.13`（Xcode Organizer）
+- 仍未完成：
+  - App Store Connect 版本页当前默认 `1.0`，Build 是 `0.1.0 (1)`；需要决定统一成 0.1.0 还是重打 1.0。
+  - 新 IAP 商品 `cn.jiaolianfit.fitai.pro.monthly/yearly` 尚未创建。
+  - App 信息、隐私问卷、截图、审核账号、TestFlight 群组、提交审核。
+  - 中国大陆 AIGC 服务声明/安全评估、App 备案按新 Bundle ID 走。
 
 ### 2026-12-02 · macOS（App Store 归档/IPA 准备）
 
