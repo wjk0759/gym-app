@@ -174,7 +174,7 @@ def _signed_jws(payload: dict) -> str:
 def _payload(**overrides) -> dict:
     now = datetime.now(timezone.utc)
     payload = {
-        "bundleId": "com.wjk.fitai",
+        "bundleId": "cn.jiaolianfit.fitai",
         "productId": "com.fitai.app.pro.monthly",
         "type": "Auto-Renewable Subscription",
         "transactionId": "2000000000000002",

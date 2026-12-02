@@ -75,9 +75,9 @@ class Settings(BaseSettings):
     max_active_sessions_per_user: int = 5
 
     # Sign in with Apple 的 audience 通常是 App Bundle ID（或 Service ID）。
-    apple_client_id: str = "com.wjk.fitai"
+    apple_client_id: str = "cn.jiaolianfit.fitai"
     # StoreKit 2 服务端校验：Bundle ID 与允许的订阅商品。
-    app_store_bundle_id: str = "com.wjk.fitai"
+    app_store_bundle_id: str = "cn.jiaolianfit.fitai"
     storekit_product_ids: str = "com.fitai.app.pro.monthly,com.fitai.app.pro.yearly"
     storekit_allowed_environments: str = "Production,Sandbox"
     # App Store Server API 对账。生产/预发通过环境变量注入，不要提交 p8。

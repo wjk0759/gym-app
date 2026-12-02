@@ -1,6 +1,6 @@
 # 叫练（原 FitAI）
 
-> 代码仓库、Xcode target/module、Bundle ID 仍保留 `FitAI`，用于兼容现有构建与数据。
+> 代码仓库、Xcode target/module 仍保留 `FitAI`；App 的正式 Bundle ID 已切换为 `cn.jiaolianfit.fitai`，Debug 为 `cn.jiaolianfit.fitai.dev`。
 
 > **2026-10 架构更新：** 管理后台已独立为 `admin-web/`（Vue3 + TypeScript + Element Plus）与 `admin-server/`（Spring Boot 3 + JWT/RBAC + Flyway），共享 MySQL 8。详见 [企业级管理后台架构](docs/20-admin-enterprise-architecture.md)。FastAPI 继续负责 iOS/Web App API；旧 `/admin` 数据后台已迁移完成后删除，只保留 Spring + Vue 控制台。
 
