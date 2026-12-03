@@ -14,7 +14,7 @@
 
 ### 最新状态
 
-- `develop` 代码 HEAD：`7212983e`（AI 教练阶段 3 代码收口 + 硬化：只读问答、建档、生活事件、提醒/习惯、readiness/自适应复盘、训练中 co-pilot、按动作进阶（含自重）、主动教练定时/开关/分页、动作/器械解释；生产 API 已部署；中国区 ICP 站点 `jiaolianfit.cn` 已上线 HTTPS；iOS App 代码含习惯提醒、active_workout、内嵌教练、多习惯提醒（含每项独立时间展示）、并发保护和主动教练开关；**Bundle ID 已全量替换为 `cn.jiaolianfit.fitai`（Debug `cn.jiaolianfit.fitai.dev`），旧 `com.wjk.fitai` 不再兼容**；**Mac 已 build/test 并安装新 Bundle ID 到 Wu-Tang**；`/health/ready` **200**；Flyway **V45**；后端 **762 passed**、QA **76/76**、Ruff 通过；**真实 LLM coach-control eval 13/13（deepseek-flash）**；**Mac 复测 ee2eab1 + App 内 XCUITest：N46/N47/N48/N49 通过，N44/N45/N34–N41/N29–N37 回归通过；iOS 151/151 + SE 7/7；Release 已安装 Wu-Tang 并启动；N50 偶发模型回显未复现，列为监控项**；**Windows 7212983e：生产 env 已改为单一 `cn.jiaolianfit.fitai`，IAP 改为 `cn.jiaolianfit.fitai.pro.monthly/yearly`；App Store Connect 新 App 记录已由 Mac 建好，新 IAP 商品仍待建，App ID capability 已确认**；**Mac 已按 7212983e 重打 Distribution IPA（含新 IAP ID `cn.jiaolianfit.fitai.pro.monthly/yearly`）**；**App Store Connect 记录已建（叫练，Apple ID `6841875634`），Build `0.1.0 (1)` 已上传、处理完成并添加到 App Store 1.0 版本**）；`main`/`testing` 仍为 `10d1ad5`（本轮只推 `develop`）；本文件的最新同步提交见 `git log -1`
+- `develop` 代码 HEAD：`1698c967`（AI 教练阶段 3 代码收口 + 硬化：只读问答、建档、生活事件、提醒/习惯、readiness/自适应复盘、训练中 co-pilot、按动作进阶（含自重）、主动教练定时/开关/分页、动作/器械解释；生产 API 已部署；中国区 ICP 站点 `jiaolianfit.cn` 已上线 HTTPS；**官网首页/隐私/支持页已悬挂粤ICP备2026196061号并链接工信部**；iOS App 代码含习惯提醒、active_workout、内嵌教练、多习惯提醒（含每项独立时间展示）、并发保护和主动教练开关；**Bundle ID 已全量替换为 `cn.jiaolianfit.fitai`（Debug `cn.jiaolianfit.fitai.dev`），旧 `com.wjk.fitai` 不再兼容**；**Mac 已 build/test 并安装新 Bundle ID 到 Wu-Tang**；`/health/ready` **200**；Flyway **V45**；后端 **762 passed**、QA **76/76**、Ruff 通过；**真实 LLM coach-control eval 13/13（deepseek-flash）**；**Mac 复测 ee2eab1 + App 内 XCUITest：N46/N47/N48/N49 通过，N44/N45/N34–N41/N29–N37 回归通过；iOS 151/151 + SE 7/7；Release 已安装 Wu-Tang 并启动；N50 偶发模型回显未复现，列为监控项**；**Windows 7212983e：生产 env 已改为单一 `cn.jiaolianfit.fitai`，IAP 改为 `cn.jiaolianfit.fitai.pro.monthly/yearly`；App Store Connect 新 App 记录已由 Mac 建好，Build `0.1.0 (1)` 已上传、处理完成并添加到 App Store 1.0 版本；新 IAP 商品仍待建，App ID capability 已确认**；**Windows 1698c967：官网三页备案号已修复并线上验证**；App备案驳回待重新提交（负责人电话由用户处理））；`main`/`testing` 仍为 `10d1ad5`（本轮只推 `develop`）；本文件的最新同步提交见 `git log -1`
 - **macOS 全 App UX 审计（2026-11-17）**：`docs/app-ux-stress-test-2026-11-17.md`；F1–F6、F8 已复测通过；F7 命名与 F9 Debug 横幅未动。
 - **macOS App + AI 教练压测（2026-11-17 / 11-18 复测）**：`docs/app-ux-coach-stress-test-2026-11-17.md`；C2/C3/C4/C6 通过；C1b/C5/C1c 已修复；注册、可选体型/体脂 6 档、跳过路径通过；生成冷却/计划限制通过。
 - **macOS AI 教练二轮压测（2026-11-19）**：N1 通过；N2/N4/N5 复测通过；N3 文案、N6 proposal 摘要仍为 P2。
@@ -35,6 +35,25 @@
 - 成本提醒：3 条/天 ≈ 21 条/周，是原 10 条/周的约 2.1 倍；上线后监控 DeepSeek 账单和异常调用
 - Mac 待办：`git pull` → `xcodegen generate` → Release build/test → 验证计划生成/教练调整按动作读取历史重量、训练阶段显示、3 条/天额度文案；验证今日选日期→记录页自动选中、返回今日回到今天、编辑计划按钮明显；验证切换 Tab 和重复点当前 Tab 都回到各根页面；验证 Tab 栏普通点击/滑动未被 reselect observer 拦截；逐页确认顶部 16pt 留白没有 double padding；验证免费文字额度 >0 不弹订阅、拍照/视频/器械显示 Pro 标识；验证改手机时间不能刷新余额；用 `https://hk-api.jiaolianfit.cn/api/v1` 真机验证 Apple 登录、手机验证码、头像相册/拍照、建档、AI 计划、教练、拍照；确认 Release 无「开发服务器」「测试连接」「服务状态」、无 RepDB/RawPheasant 署名；确认男性椭圆/梯形 16–20% 新图；键盘问题已定位为 Xcode 调试环境，未改产品代码；本轮新增：验证训练页内嵌循环动画/全屏、Reduce Motion、音乐不中断、切后台暂停，以及 Watch 动作页播放 `watch_url`；部署 V37 后用两个设备/重装验证待确认卡与草稿恢复，并验证训练修改/删除撤销
 - 仍 BLOCKED：IAP 商品与协议、App Store Server API Key/Issuer/p8、Notifications V2 URL、TestFlight 外部 Beta 审核、App Store Connect 上传凭证/App 记录、正式 1,500 动作 × 男女素材采购与映射、Watch 真机安装验证、TestFlight/App Store 真机验收
+
+### 2026-12-03 · Windows（App备案驳回修复：官网备案号）
+
+- App备案被驳回两条：
+  - `www.jiaolianfit.cn` 页面底部未准确悬挂 `粤ICP备2026196061号`。
+  - 未打通网站负责人电话；用户自己处理。
+- 已修复：
+  - `deploy/cn/site/index.html`
+  - `deploy/cn/site/privacy.html`
+  - `deploy/cn/site/support.html`
+  - 三页底部统一显示 `粤ICP备2026196061号`，链接到 `https://beian.miit.gov.cn/`。
+- 已部署到 `120.25.248.179`，Nginx 配置保留并 reload 成功。
+- 线上验证：
+  - `https://jiaolianfit.cn/` 200
+  - `https://www.jiaolianfit.cn/` 200
+  - `/privacy`、`/support` 200
+  - 三页均包含备案号和工信部链接，旧占位文案已消失。
+- 提交：`1698c967`，已推 `develop`。
+- 下一步：用户确认负责人电话可接通后重新提交 App备案；不需要再改官网。
 
 ### 2026-12-02 · Windows（Bundle ID / IAP 全量替换 + 生产 env 更新）
 
